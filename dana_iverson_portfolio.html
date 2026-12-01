@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dana Iverson | Mechanical Engineering Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for clean icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            cu: {
+              gold: '#CFB87C',
+              goldDark: '#B59B57',
+              black: '#0F172A',
+              slate: '#1E293B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Blueprint Subtle Grid Background */
+    .blueprint-grid {
+      background-color: #F8FAFC;
+      background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Print Styling for Clean PDF Resume Export */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      nav, #about, #projects, #contact, footer, .no-print {
+        display: none !important;
+      }
+      #resume {
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #FFFFFF !important;
+      }
+      #resume-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand / Monogram -->
+        <a href="#about" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-cu-gold font-display font-bold text-lg flex items-center justify-center shadow-sm group-hover:bg-slate-800 transition-colors border border-cu-gold/40">
+            DI
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-slate-900 text-base leading-tight">Dana Iverson</span>
+            <span class="text-xs text-slate-500 font-medium">Mechanical Engineering</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#about" class="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">About</a>
+          <a href="#projects" class="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">Projects</a>
+          <a href="#resume" class="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">Resume</a>
+          <a href="#contact" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-all shadow-sm">
+            Contact
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+      <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-100">About</a>
+      <a href="#projects" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-100">Projects</a>
+      <a href="#resume" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-100">Resume</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold bg-slate-900 text-white text-center mt-2">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero / Intro & About Me Section -->
+  <section id="about" class="relative blueprint-grid border-b border-slate-200/80 overflow-hidden">
+    <!-- Decorative Engineering SVG Accent -->
+    <div class="absolute right-0 top-10 opacity-10 pointer-events-none hidden lg:block">
+      <svg width="420" height="420" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="210" cy="210" r="180" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="6 6"/>
+        <circle cx="210" cy="210" r="130" stroke="#0F172A" stroke-width="1"/>
+        <circle cx="210" cy="210" r="65" stroke="#B59B57" stroke-width="2"/>
+        <line x1="0" y1="210" x2="420" y2="210" stroke="#0F172A" stroke-width="1"/>
+        <line x1="210" y1="0" x2="210" y2="420" stroke="#0F172A" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+      <div class="max-w-3xl">
+        <!-- University & Chapter Pill Badges -->
+        <div class="inline-flex flex-wrap items-center gap-2 mb-6">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs text-xs font-semibold text-slate-800">
+            <span class="w-2 h-2 rounded-full bg-cu-gold"></span>
+            CU Boulder '30 • Mechanical Engineering
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-xs font-semibold text-amber-900">
+            <i class="fa-solid fa-globe text-amber-700"></i>
+            Engineers Without Borders
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">
+            Alpha Phi • Boulder Chapter
+          </span>
+        </div>
+
+        <!-- Primary Headline -->
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight mb-6">
+          Hi, I'm <span class="relative inline-block">
+            Dana Iverson
+            <span class="absolute bottom-1 left-0 w-full h-3 bg-cu-gold/35 -z-10 rounded-xs"></span>
+          </span>
+        </h1>
+
+        <!-- About Me Paragraph -->
+        <div class="bg-white/85 backdrop-blur-xs border border-slate-200/90 rounded-2xl p-6 sm:p-7 shadow-xs mb-8">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">About Me</span>
+            <span class="text-xs font-mono text-slate-400">BOULDER, CO</span>
+          </div>
+          <p class="text-lg sm:text-xl text-slate-700 leading-relaxed font-normal">
+            I am currently studying mechanical engineering at the University of Colorado Boulder. I am a part of Engineers Without Borders and an active member of the Alpha Phi chapter at Boulder.
+          </p>
+        </div>
+
+        <!-- CTA Buttons & Quick Contact -->
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#projects" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-900 text-white font-semibold text-sm sm:text-base hover:bg-slate-800 transition-all shadow-sm">
+            <span>Explore Projects</span>
+            <i class="fa-solid fa-arrow-right text-xs text-cu-gold"></i>
+          </a>
+          <a href="#resume" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white text-slate-900 border border-slate-300 font-semibold text-sm sm:text-base hover:bg-slate-50 transition-all shadow-xs">
+            <i class="fa-regular fa-file-lines text-slate-600"></i>
+            <span>View Full Resume</span>
+          </a>
+          <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-white/80 font-medium text-sm transition-colors">
+            <i class="fa-regular fa-envelope text-slate-500"></i>
+            <span>dana.iverson@icloud.com</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Highlights Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-14">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-800 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-compass-drafting text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-slate-900 text-base">Engineering Focus</h3>
+            <p class="text-sm text-slate-600 mt-0.5">B.S. Mechanical Engineering student applying design & problem-solving skills.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-hands-holding-circle text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-slate-900 text-base">Community & Leadership</h3>
+            <p class="text-sm text-slate-600 mt-0.5">Engineers Without Borders, Alpha Phi chapter member, and dedicated volunteer.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-800 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-award text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-slate-900 text-base">Academic & Athletic Grit</h3>
+            <p class="text-sm text-slate-600 mt-0.5">4.95 High School GPA, Varsity Pole Vaulter, and 10+ years of Piano performance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section (Past & Future Projects) -->
+  <section id="projects" class="py-20 bg-white border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header + Controls -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Engineering & Design Portfolio</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-1">Past & Future Projects</h2>
+          <p class="text-slate-600 mt-2 max-w-2xl text-base">
+            A living showcase of my engineering coursework, technical initiatives, and upcoming goals. Add or update projects anytime as my CU Boulder journey progresses.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="openProjectModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-all shadow-xs">
+            <i class="fa-solid fa-plus text-cu-gold"></i>
+            <span>Add Project</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-slate-100">
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/70" role="tablist">
+          <button onclick="filterProjects('all')" id="tab-all" class="filter-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-xs transition-all">
+            All Projects
+          </button>
+          <button onclick="filterProjects('past')" id="tab-past" class="filter-tab px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            Past Projects
+          </button>
+          <button onclick="filterProjects('future')" id="tab-future" class="filter-tab px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            Future Projects
+          </button>
+        </div>
+
+        <button onclick="resetDefaultProjects()" class="text-xs font-medium text-slate-400 hover:text-slate-600 transition-colors" title="Restore starter examples">
+          <i class="fa-solid fa-rotate-left mr-1"></i> Reset Starter Examples
+        </button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume Section -->
+  <section id="resume" class="py-20 bg-slate-50 border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Resume Section Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 no-print">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Curriculum Vitae</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-1">Resume</h2>
+          <p class="text-slate-600 mt-1 text-base">Academic background, work experience, community service, and leadership.</p>
+        </div>
+
+        <button onclick="window.print()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-800 text-sm font-semibold hover:bg-slate-100 transition-all shadow-xs self-start sm:self-auto">
+          <i class="fa-solid fa-print text-slate-600"></i>
+          <span>Print / Save PDF</span>
+        </button>
+      </div>
+
+      <!-- Formatted Resume Sheet -->
+      <div id="resume-sheet" class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 lg:p-12">
+        <!-- Resume Top Header -->
+        <div class="border-b-2 border-slate-900 pb-6 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h3 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Dana Iverson</h3>
+            <p class="text-base font-medium text-amber-800 mt-1">Mechanical Engineering Undergraduate • University of Colorado Boulder</p>
+          </div>
+          <div class="flex flex-col sm:items-end text-sm text-slate-600 space-y-1">
+            <span class="inline-flex items-center gap-2">
+              <i class="fa-solid fa-location-dot text-slate-400 w-4 text-center"></i>
+              1367 S Humboldt St, Denver, CO 80210 / Boulder, CO
+            </span>
+            <a href="tel:3033588341" class="inline-flex items-center gap-2 hover:text-slate-900">
+              <i class="fa-solid fa-phone text-slate-400 w-4 text-center"></i>
+              303-358-8341
+            </a>
+            <a href="mailto:dana.iverson@icloud.com" class="inline-flex items-center gap-2 hover:text-slate-900 font-medium text-slate-800">
+              <i class="fa-solid fa-envelope text-slate-400 w-4 text-center"></i>
+              dana.iverson@icloud.com
+            </a>
+          </div>
+        </div>
+
+        <!-- Two-Column Resume Body -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          <!-- Main Left Column (Education, Work, Volunteer) -->
+          <div class="lg:col-span-8 space-y-8">
+            
+            <!-- Education -->
+            <div>
+              <h4 class="font-display text-sm font-bold uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-2 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-graduation-cap text-amber-700"></i>
+                Education
+              </h4>
+              <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                  <div>
+                    <h5 class="font-bold text-slate-900 text-base">University of Colorado Boulder</h5>
+                    <p class="text-sm text-slate-700 font-medium">Bachelor's Degree in Mechanical Engineering</p>
+                    <p class="text-xs text-slate-500 mt-1">Campus Involvement: Engineers Without Borders, Alpha Phi Chapter</p>
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 self-start">
+                    2026 – 2030
+                  </span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 pt-2 border-t border-slate-100">
+                  <div>
+                    <h5 class="font-bold text-slate-900 text-base">Denver South High School</h5>
+                    <p class="text-sm text-slate-700">Cumulative GPA: <span class="font-bold text-slate-900">4.95</span></p>
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 self-start">
+                    2022 – 2026
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Work Experience -->
+            <div>
+              <h4 class="font-display text-sm font-bold uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-2 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-briefcase text-amber-700"></i>
+                Work Experience
+              </h4>
+              <div class="space-y-5">
+                <div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                    <h5 class="font-bold text-slate-900 text-base">Hostess & Server — <span class="font-semibold text-slate-700">Bird on Pearl</span></h5>
+                    <span class="text-xs font-semibold text-slate-500">June 2024 – August 2026</span>
+                  </div>
+                  <ul class="mt-2 space-y-1.5 text-sm text-slate-600 list-disc list-inside">
+                    <li>Greeted and seated guests promptly while maintaining a welcoming front-of-house environment.</li>
+                    <li>Took accurate customer orders, ran food, and bussed/reset tables efficiently during peak dining hours.</li>
+                    <li>Collaborated closely with kitchen and floor staff to deliver attentive customer service.</li>
+                  </ul>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100">
+                  <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                    <h5 class="font-bold text-slate-900 text-base">Independent Pet Sitter</h5>
+                    <span class="text-xs font-semibold text-slate-500">2022 – Present</span>
+                  </div>
+                  <ul class="mt-2 space-y-1.5 text-sm text-slate-600 list-disc list-inside">
+                    <li>Provided reliable multi-day care (up to a week at a time) for cats, dogs, and lizards.</li>
+                    <li>Managed daily feeding schedules, walks, enrichment activities, and attentive animal care.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Volunteer Experience -->
+            <div>
+              <h4 class="font-display text-sm font-bold uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-2 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-hand-holding-heart text-amber-700"></i>
+                Volunteer Experience
+              </h4>
+              <div class="space-y-4">
+                <div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                    <h5 class="font-bold text-slate-900 text-sm sm:text-base">Denver South High School Gymnastics Team — Data Coordinator</h5>
+                    <span class="text-xs font-semibold text-slate-500">September 2025 – Present</span>
+                  </div>
+                  <p class="text-sm text-slate-600 mt-1">
+                    Organized, digitized, and recorded ten years of historical team performance data spanning 2016 through 2026.
+                  </p>
+                </div>
+
+                <div class="pt-2.5 border-t border-slate-100">
+                  <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                    <h5 class="font-bold text-slate-900 text-sm sm:text-base">Colfax Marathon & 5K — Race Operations Volunteer</h5>
+                    <span class="text-xs font-semibold text-slate-500">May 2025</span>
+                  </div>
+                  <p class="text-sm text-slate-600 mt-1">
+                    Managed runner packet pickup (2:00 PM – 7:00 PM), assembled participant kits, and distributed race bibs for 5K and marathon runners.
+                  </p>
+                </div>
+
+                <div class="pt-2.5 border-t border-slate-100">
+                  <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                    <h5 class="font-bold text-slate-900 text-sm sm:text-base">Ronald McDonald House — Monthly Volunteer Chef</h5>
+                    <span class="text-xs font-semibold text-slate-500">November 2024 – June 2025</span>
+                  </div>
+                  <p class="text-sm text-slate-600 mt-1">
+                    Prepared and cooked nutritious meals from scratch once a month for up to 50 resident families staying at the Ronald McDonald House.
+                  </p>
+                </div>
+
+                <div class="pt-2.5 border-t border-slate-100">
+                  <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                    <h5 class="font-bold text-slate-900 text-sm sm:text-base">Hot Chocolate Race (Washington Park) — Hospitality Volunteer</h5>
+                    <span class="text-xs font-semibold text-slate-500">October 2024</span>
+                  </div>
+                  <p class="text-sm text-slate-600 mt-1">
+                    Assisted with early-morning food preparation and participant refreshment service from 5:00 AM – 11:00 AM.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar Column (Skills & Extracurriculars) -->
+          <div class="lg:col-span-4 space-y-8">
+            <!-- Skills -->
+            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+              <h4 class="font-display text-sm font-bold uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-2 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-wrench text-amber-700"></i>
+                Core Skills
+              </h4>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-800">Technology</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-800">Design</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-800">Problem Solving</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-800">Teamwork</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-800">Communication</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-800">Social Skills</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-800">Performance</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-800">Customer Service</span>
+              </div>
+            </div>
+
+            <!-- Campus & Extracurricular Activities -->
+            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+              <h4 class="font-display text-sm font-bold uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-2 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-star text-amber-700"></i>
+                Activities & Athletics
+              </h4>
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between items-baseline">
+                    <h5 class="font-bold text-slate-900 text-sm">Engineers Without Borders</h5>
+                    <span class="text-xs font-semibold text-amber-800">Active</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">CU Boulder chapter member collaborating on sustainable engineering solutions.</p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-200/70">
+                  <div class="flex justify-between items-baseline">
+                    <h5 class="font-bold text-slate-900 text-sm">Alpha Phi — CU Boulder</h5>
+                    <span class="text-xs font-semibold text-amber-800">Active</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">Active chapter member participating in philanthropy, leadership, and campus events.</p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-200/70">
+                  <div class="flex justify-between items-baseline">
+                    <h5 class="font-bold text-slate-900 text-sm">Varsity Track & Field</h5>
+                    <span class="text-xs font-medium text-slate-500">2023 – 2026</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">Three-year member of the high school Varsity Pole Vault team.</p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-200/70">
+                  <div class="flex justify-between items-baseline">
+                    <h5 class="font-bold text-slate-900 text-sm">Piano Performance</h5>
+                    <span class="text-xs font-medium text-slate-500">2015 – Present</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">Perform in biannual recitals; featured performer at the University of Denver (2019).</p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-200/70">
+                  <div class="flex justify-between items-baseline">
+                    <h5 class="font-bold text-slate-900 text-sm">Competitive Gymnastics</h5>
+                    <span class="text-xs font-medium text-slate-500">2014 – 2023</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">9 years of training, including 2 years competing at the high school level.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Get In Touch</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-1">Let's Connect</h2>
+      <p class="text-slate-600 mt-3 max-w-xl mx-auto text-base">
+        Whether you'd like to discuss mechanical engineering projects, Engineers Without Borders initiatives, or internship opportunities, feel free to reach out.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 text-left">
+        <button onclick="copyEmail()" class="group p-5 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-slate-900 transition-all flex flex-col justify-between">
+          <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-900 flex items-center justify-center mb-4 group-hover:bg-slate-900 group-hover:text-cu-gold transition-colors">
+            <i class="fa-regular fa-envelope"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Email (Click to Copy)</span>
+            <p class="font-semibold text-slate-900 text-sm mt-0.5 break-all">dana.iverson@icloud.com</p>
+          </div>
+        </button>
+
+        <a href="tel:3033588341" class="group p-5 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-slate-900 transition-all flex flex-col justify-between">
+          <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-900 flex items-center justify-center mb-4 group-hover:bg-slate-900 group-hover:text-cu-gold transition-colors">
+            <i class="fa-solid fa-phone"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Phone</span>
+            <p class="font-semibold text-slate-900 text-sm mt-0.5">303-358-8341</p>
+          </div>
+        </a>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between">
+          <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-900 flex items-center justify-center mb-4">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Location</span>
+            <p class="font-semibold text-slate-900 text-sm mt-0.5">Boulder & Denver, Colorado</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-slate-800 border border-cu-gold/40 text-cu-gold font-display font-bold text-sm flex items-center justify-center">
+          DI
+        </div>
+        <span class="text-sm font-medium text-slate-300">Dana Iverson • Mechanical Engineering</span>
+      </div>
+      <p class="text-xs text-slate-500">
+        University of Colorado Boulder • Engineers Without Borders • Alpha Phi
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal for Adding / Editing Past & Future Projects -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 animate-fade-in">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <h3 id="modal-title" class="font-display text-xl font-bold text-slate-900">Add Project</h3>
+        <button onclick="closeProjectModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="project-form" onsubmit="saveProject(event)" class="mt-5 space-y-4">
+        <input type="hidden" id="project-id" />
+
+        <div>
+          <label for="project-title" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Project Title *</label>
+          <input type="text" id="project-title" required placeholder="e.g., EWB Water Distribution CAD Model"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="project-category" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Timeline Category *</label>
+            <select id="project-category" required
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+              <option value="future">Future Project</option>
+              <option value="past">Past Project</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="project-date" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Date / Term</label>
+            <input type="text" id="project-date" placeholder="e.g., Fall 2026 / Planned 2027"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900" />
+          </div>
+        </div>
+
+        <div>
+          <label for="project-description" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Project Description *</label>
+          <textarea id="project-description" rows="3" required placeholder="Describe the engineering goals, design approach, tools used, or expected impact..."
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900"></textarea>
+        </div>
+
+        <div>
+          <label for="project-tags" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Skills / Tags (comma-separated)</label>
+          <input type="text" id="project-tags" placeholder="e.g., SolidWorks, CAD, Teamwork, Data Analysis"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+          <button type="button" onclick="closeProjectModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors shadow-xs">
+            Save Project
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Starter Projects tailored to Dana's CU Boulder Mechanical Engineering, EWB, and Data experience
+    const DEFAULT_PROJECTS = [
+      {
+        id: 'proj-ewb-1',
+        title: 'Engineers Without Borders — Sustainable Infrastructure Design',
+        category: 'future',
+        date: '2026 – 2027',
+        description: 'Collaborating with CU Boulder’s Engineers Without Borders chapter to research, prototype, and evaluate resilient community water and structural systems.',
+        tags: ['EWB', 'Mechanical Design', 'Teamwork', 'Sustainability']
+      },
+      {
+        id: 'proj-gym-data',
+        title: '10-Year Varsity Gymnastics Performance Archive & Analytics',
+        category: 'past',
+        date: '2025 – 2026',
+        description: 'Collected, structured, and digitized a decade (2016–2026) of Denver South High School gymnastics meet scores and athlete progression metrics for coaching insights.',
+        tags: ['Data Organization', 'Technology', 'Analytics', 'Leadership']
+      },
+      {
+        id: 'proj-cad-future',
+        title: '3D CAD Mechanical Assembly & Kinematic Simulation',
+        category: 'future',
+        date: 'Spring 2027',
+        description: 'Designing a multi-part mechanical linkage and conducting stress and motion analysis in CAD as part of CU Boulder Mechanical Engineering coursework.',
+        tags: ['CAD', 'Problem Solving', 'Design', 'Prototyping']
+      },
+      {
+        id: 'proj-polevault',
+        title: 'Pole Vault Energy Transfer & Trajectory Study',
+        category: 'past',
+        date: '2025',
+        description: 'Applied classical mechanics principles—kinetic to elastic potential energy conversion—inspired by three years competing on the Varsity Pole Vault team.',
+        tags: ['Physics', 'Kinematics', 'Problem Solving']
+      }
+    ];
+
+    let projects = [];
+    let currentFilter = 'all';
+
+    // Load projects from localStorage or initialize defaults
+    function initProjects() {
+      try {
+        const stored = localStorage.getItem('dana_iverson_projects_v1');
+        if (stored) {
+          projects = JSON.parse(stored);
+        } else {
+          projects = [...DEFAULT_PROJECTS];
+          saveToStorage();
+        }
+      } catch (e) {
+        projects = [...DEFAULT_PROJECTS];
+      }
+      renderProjects();
+    }
+
+    function saveToStorage() {
+      try {
+        localStorage.setItem('dana_iverson_projects_v1', JSON.stringify(projects));
+      } catch (e) {
+        console.warn('Storage unavailable', e);
+      }
+    }
+
+    // Render Project Cards
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const filtered = projects.filter(p => currentFilter === 'all' || p.category === currentFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-10 text-center">
+            <p class="text-slate-600 font-medium">No ${currentFilter !== 'all' ? currentFilter : ''} projects added yet.</p>
+            <button onclick="openProjectModal()" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800">
+              <i class="fa-solid fa-plus text-cu-gold"></i> Add Your First Project
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(project => {
+        const isFuture = project.category === 'future';
+        const badgeStyle = isFuture
+          ? 'bg-amber-50 text-amber-800 border-amber-200'
+          : 'bg-emerald-50 text-emerald-800 border-emerald-200';
+        const badgeLabel = isFuture ? 'Future Project' : 'Past Project';
+        const badgeIcon = isFuture ? 'fa-regular fa-compass' : 'fa-solid fa-check-circle';
+
+        const tagsHtml = (project.tags || [])
+          .map(tag => `<span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">${escapeHtml(tag)}</span>`)
+          .join('');
+
+        return `
+          <article class="group bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-bold ${badgeStyle}">
+                  <i class="${badgeIcon}"></i>
+                  ${badgeLabel}
+                </span>
+                <span class="text-xs font-semibold text-slate-400">${escapeHtml(project.date || '')}</span>
+              </div>
+
+              <h3 class="font-display text-lg font-bold text-slate-900 group-hover:text-amber-800 transition-colors leading-snug">
+                ${escapeHtml(project.title)}
+              </h3>
+
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                ${escapeHtml(project.description)}
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-end justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                ${tagsHtml}
+              </div>
+
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="editProject('${project.id}')" aria-label="Edit project" class="p-2 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors" title="Edit">
+                  <i class="fa-regular fa-pen-to-square text-sm"></i>
+                </button>
+                <button onclick="deleteProject('${project.id}')" aria-label="Delete project" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Delete">
+                  <i class="fa-regular fa-trash-can text-sm"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Filter Tabs
+    function filterProjects(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+        btn.classList.add('text-slate-600');
+      });
+      const activeBtn = document.getElementById(`tab-${category}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+        activeBtn.classList.remove('text-slate-600');
+      }
+      renderProjects();
+    }
+
+    // Modal Controls
+    function openProjectModal(projectToEdit = null) {
+      const modal = document.getElementById('project-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const form = document.getElementById('project-form');
+
+      form.reset();
+      if (projectToEdit) {
+        modalTitle.textContent = 'Edit Project';
+        document.getElementById('project-id').value = projectToEdit.id;
+        document.getElementById('project-title').value = projectToEdit.title;
+        document.getElementById('project-category').value = projectToEdit.category;
+        document.getElementById('project-date').value = projectToEdit.date || '';
+        document.getElementById('project-description').value = projectToEdit.description;
+        document.getElementById('project-tags').value = (projectToEdit.tags || []).join(', ');
+      } else {
+        modalTitle.textContent = 'Add Past or Future Project';
+        document.getElementById('project-id').value = '';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveProject(event) {
+      event.preventDefault();
+      const id = document.getElementById('project-id').value;
+      const title = document.getElementById('project-title').value.trim();
+      const category = document.getElementById('project-category').value;
+      const date = document.getElementById('project-date').value.trim();
+      const description = document.getElementById('project-description').value.trim();
+      const tagsRaw = document.getElementById('project-tags').value;
+      const tags = tagsRaw
+        .split(',')
+        .map(t => t.trim())
+        .filter(Boolean);
+
+      if (id) {
+        const index = projects.findIndex(p => p.id === id);
+        if (index !== -1) {
+          projects[index] = { id, title, category, date, description, tags };
+          showToast('Project updated');
+        }
+      } else {
+        const newProj = {
+          id: 'proj-' + Date.now(),
+          title,
+          category,
+          date: date || (category === 'future' ? 'Upcoming' : 'Completed'),
+          description,
+          tags: tags.length ? tags : ['Engineering']
+        };
+        projects.unshift(newProj);
+        showToast('New project added to portfolio');
+      }
+
+      saveToStorage();
+      renderProjects();
+      closeProjectModal();
+    }
+
+    function editProject(id) {
+      const target = projects.find(p => p.id === id);
+      if (target) openProjectModal(target);
+    }
+
+    function deleteProject(id) {
+      projects = projects.filter(p => p.id !== id);
+      saveToStorage();
+      renderProjects();
+      showToast('Project removed');
+    }
+
+    function resetDefaultProjects() {
+      projects = [...DEFAULT_PROJECTS];
+      saveToStorage();
+      renderProjects();
+      showToast('Starter projects restored');
+    }
+
+    // Copy Email Helper (Uses execCommand fallback for iframe compatibility)
+    function copyEmail() {
+      const email = 'dana.iverson@icloud.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied dana.iverson@icloud.com to clipboard');
+      } catch (err) {
+        showToast('Email: dana.iverson@icloud.com');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Non-blocking Toast Message
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2.5 transition-all';
+      toast.innerHTML = `<i class="fa-solid fa-circle-check text-cu-gold"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // HTML Escaping Utility
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Close modal when clicking backdrop
+    document.getElementById('project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') {
+        closeProjectModal();
+      }
+    });
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', initProjects);
+  </script>
+</body>
+</html>
